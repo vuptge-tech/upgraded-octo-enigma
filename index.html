@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Copy Nhanh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Emoji Copy Nhanh 🚀</h1>
+        <p>Nhấn vào emoji để copy!</p>
+        
+        <!-- Ô tìm kiếm -->
+        <input type="text" id="search" placeholder="Tìm kiếm emoji (ví dụ: cười, tim...)" onkeyup="filterEmoji()">
+
+        <!-- Vùng hiển thị emoji -->
+        <div id="emoji-grid" class="emoji-grid">
+            <!-- Emoji sẽ được JavaScript tự động thêm vào đây -->
+        </div>
+    </div>
+
+    <!-- Thông báo khi copy thành công -->
+    <div id="toast" class="toast">Đã copy vào clipboard! ✅</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
