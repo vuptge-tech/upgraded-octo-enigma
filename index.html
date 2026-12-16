@@ -3,26 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emoji Copy Nhanh</title>
+    <title>Emoji Pro Copy</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
-        <h1>Emoji Copy Nhanh 🚀</h1>
-        <p>Nhấn vào emoji để copy!</p>
-        
-        <!-- Ô tìm kiếm -->
-        <input type="text" id="search" placeholder="Tìm kiếm emoji (ví dụ: cười, tim...)" onkeyup="filterEmoji()">
+        <header>
+            <h1>Emoji Pro 🚀</h1>
+            <button id="theme-toggle">🌙 Dark Mode</button>
+        </header>
 
-        <!-- Vùng hiển thị emoji -->
-        <div id="emoji-grid" class="emoji-grid">
-            <!-- Emoji sẽ được JavaScript tự động thêm vào đây -->
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Tìm kiếm emoji..." oninput="filterEmoji()">
+        </div>
+
+        <!-- Khu vực Lịch sử -->
+        <div class="section">
+            <h3>Gần đây dùng ✅</h3>
+            <div id="recent-grid" class="emoji-grid"></div>
+        </div>
+
+        <!-- Thanh phân loại -->
+        <div class="categories" id="category-bar">
+            <button class="cat-btn active" onclick="changeCategory('All')">Tất cả</button>
+            <!-- Các danh mục khác sẽ được JS tự động thêm vào -->
+        </div>
+
+        <!-- Vùng hiển thị emoji chính -->
+        <div class="section">
+            <h3 id="category-title">Tất cả Emoji</h3>
+            <div id="emoji-grid" class="emoji-grid"></div>
         </div>
     </div>
 
-    <!-- Thông báo khi copy thành công -->
-    <div id="toast" class="toast">Đã copy vào clipboard! ✅</div>
+    <div id="toast" class="toast">Đã copy! ✅</div>
 
     <script src="script.js"></script>
 </body>
