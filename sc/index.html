@@ -2,43 +2,48 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Sprite Emoji Animation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Picker Pro - Dark Mode</title>
     <style>
-        body {
-            background-color: #1a1a1a;
-            display: flex;
-            justify-content: center;
-            padding: 50px;
-            font-family: sans-serif;
+        /* --- 1. ĐỊNH NGHĨA MÀU SẮC (VARIABLES) --- */
+        :root {
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --border-color: #dddddd;
+            --hover-bg: #f8f9fa;
+            --toast-bg: #333333;
+            --toast-text: #ffffff;
         }
 
-        .emoji-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-            gap: 30px;
-            max-width: 800px;
-            background: #2a2a2a;
-            padding: 30px;
-            border-radius: 20px;
+        body.dark-mode {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-sub: #aaaaaa;
+            --border-color: #333333;
+            --hover-bg: #2a2a2a;
+            --toast-bg: #ffffff;
+            --toast-text: #333333;
         }
 
-        /* Base sprite animation */
+        /* --- 2. CSS SPRITE (Logic cũ) --- */
         .emoji-sprite {
             display: inline-block;
-            width: var(--w);
-            height: var(--h);
             background-repeat: no-repeat;
-            background-position: 0 0;
             background-image: var(--url);
             background-size: var(--w) calc(var(--total-h) * -1);
+            width: var(--w);
+            height: var(--h);
+            transition: transform 0.2s;
             animation: anim-sprite var(--duration) steps(var(--frames)) infinite;
-            cursor: pointer;
-            margin: 0 auto;
-            --w: 30px;
-            --h: 26px;
-            --total-h: -100px;
-            --frames: 1;
-            --duration: 1s;
+        }
+
+        .static-emoji {
+            animation: none !important;
+            background-size: contain !important;
+            background-position: center !important;
         }
 
         @keyframes anim-sprite {
@@ -46,6 +51,85 @@
             to { background-position: 0 var(--total-h); }
         }
 
+        /* --- 3. GIAO DIỆN & DARK MODE --- */
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Nút chuyển Dark Mode */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 15px;
+            max-width: 700px;
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+        }
+
+        .emoji-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        /* SỬA LỖI ZOOM: Zoom cả ô chứa thay vì chỉ zoom cái hình */
+        .emoji-item:hover {
+            background: var(--hover-bg);
+            border-color: var(--border-color);
+            transform: scale(1.1); /* Zoom nhẹ toàn bộ ô */
+        }
+
+        .emoji-item span {
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--toast-bg);
+            color: var(--toast-text);
+            padding: 12px 24px;
+            border-radius: 30px;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* --- THÔNG SỐ EMOJI (Giữ nguyên) --- */
         .sprite-grinning { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/grinning@2x.png"); --w: 30px; --h: 26px; --total-h: -884px; --frames: 34; --duration: 1.7s; }
         .sprite-tongue { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/tongue@2x.png"); --w: 30px; --h: 26px; --total-h: -598px; --frames: 23; --duration: 1.15s; }
         .sprite-thumbsup { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/thumbsup@2x.png"); --w: 34px; --h: 26px; --total-h: -1274px; --frames: 49; --duration: 2.45s; }
@@ -81,48 +165,95 @@
         .sprite-gift { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/gift@2x.png"); --w: 32px; --h: 26px; --total-h: -1092px; --frames: 42; --duration: 2.1s; }
         .sprite-please { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/please@2x.png"); --w: 28px; --h: 26px; --total-h: -1040px; --frames: 40; --duration: 2s; }
         .sprite-bye { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/bye@2x.png"); --w: 71px; --h: 26px; --total-h: -1118px; --frames: 43; --duration: 2.15s; }
-
-        .sprite-ass, .sprite-fire, .sprite-knight {
-            animation: none;
-        }
-
-        .emoji-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: white;
-            font-size: 12px;
-        }
+        .sprite-fire { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/fire@2x.png"); --w: 20px; --h: 26px; }
+        .sprite-ass { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/ass@2x.png"); --w: 30px; --h: 26px; }
+        .sprite-knight { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/knight@2x.png"); --w: 26px; --h: 26px; }
     </style>
 </head>
 <body>
 
-    <div class="emoji-container" id="emojiGrid"></div>
+    <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+
+    <h2 style="margin-bottom: 20px;">Emoji Copy Picker</h2>
+    <div class="emoji-grid" id="emojiGrid"></div>
+    <div id="toast">Đã copy mã emoji!</div>
 
     <script>
-        const emojiNames = [
-            'grinning', 'tongue', 'thumbsup', 'lol', 'wink', 'flirting', 'inlove',
-            'heart', 'flirt', 'ok', 'kissing', 'airkiss', 'cheekkiss', 'flower',
-            'behind', 'blowjob', 'onbed', 'movingboobs', 'wanker', 'crazyguy',
-            'ahh', 'devil', 'dancing', 'shy', 'asking', 'angry', 'facepalm',
-            'cry', 'sad', 'hideeyes', 'king', 'lgbt', 'gift', 'please', 'bye'
+        const emojis = [
+            { code: '：grinning：', class: 'sprite-grinning' },
+            { code: '：tongue：', class: 'sprite-tongue' },
+            { code: '：thumbsup：', class: 'sprite-thumbsup' },
+            { code: '：lol：', class: 'sprite-lol' },
+            { code: '：wink：', class: 'sprite-wink' },
+            { code: '：flirting：', class: 'sprite-flirting' },
+            { code: '：inlove：', class: 'sprite-inlove' },
+            { code: '：heart：', class: 'sprite-heart' },
+            { code: '：flirt：', class: 'sprite-flirt' },
+            { code: '：ok：', class: 'sprite-ok' },
+            { code: '：kissing：', class: 'sprite-kissing' },
+            { code: '：airkiss：', class: 'sprite-airkiss' },
+            { code: '：cheekkiss：', class: 'sprite-cheekkiss' },
+            { code: '：flower：', class: 'sprite-flower' },
+            { code: '：behind：', class: 'sprite-behind' },
+            { code: '：blowjob：', class: 'sprite-blowjob' },
+            { code: '：onbed：', class: 'sprite-onbed' },
+            { code: '：ass：', class: 'sprite-ass', static: true },
+            { code: '：movingboobs：', class: 'sprite-movingboobs' },
+            { code: '：wanker：', class: 'sprite-wanker' },
+            { code: '：crazyguy：', class: 'sprite-crazyguy' },
+            { code: '：ahh：', class: 'sprite-ahh' },
+            { code: '：devil：', class: 'sprite-devil' },
+            { code: '：dancing：', class: 'sprite-dancing' },
+            { code: '：shy：', class: 'sprite-shy' },
+            { code: '：fire：', class: 'sprite-fire', static: true },
+            { code: '：asking：', class: 'sprite-asking' },
+            { code: '：angry：', class: 'sprite-angry' },
+            { code: '：facepalm：', class: 'sprite-facepalm' },
+            { code: '：cry：', class: 'sprite-cry' },
+            { code: '：sad：', class: 'sprite-sad' },
+            { code: '：hideeyes：', class: 'sprite-hideeyes' },
+            { code: '：king：', class: 'sprite-king' },
+            { code: '：lgbt：', class: 'sprite-lgbt' },
+            { code: '：knight：', class: 'sprite-knight', static: true },
+            { code: '：gift：', class: 'sprite-gift' },
+            { code: '：please：', class: 'sprite-please' },
+            { code: '：bye：', class: 'sprite-bye' },
         ];
 
+        // --- XỬ LÝ DARK MODE ---
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.onclick = () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeToggle.innerText = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+        };
+
+        // --- RENDER & COPY (Logic cũ) ---
         const grid = document.getElementById('emojiGrid');
+        const toast = document.getElementById('toast');
 
-        emojiNames.forEach(name => {
-            const box = document.createElement('div');
-            box.className = 'emoji-box';
+        async function copyToClipboard(text) {
+            await navigator.clipboard.writeText(text);
+            toast.innerText = `Đã copy: ${text}`;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
 
+        emojis.forEach(emoji => {
+            const item = document.createElement('div');
+            item.className = 'emoji-item';
+            
             const sprite = document.createElement('div');
-            sprite.className = `emoji-sprite sprite-${name}`;
-
+            sprite.className = `emoji-sprite ${emoji.class}`;
+            if (emoji.static) sprite.classList.add('static-emoji');
+            
             const label = document.createElement('span');
-            label.innerText = name;
+            // label.innerText = emoji.code;
 
-            box.appendChild(sprite);
-            box.appendChild(label);
-            grid.appendChild(box);
+            item.onclick = () => copyToClipboard(emoji.code);
+            item.appendChild(sprite);
+            item.appendChild(label);
+            grid.appendChild(item);
         });
     </script>
 </body>
