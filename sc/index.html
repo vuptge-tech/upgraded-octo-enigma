@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Emoji Picker</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; padding: 50px; background: #f0f2f5; }
+        
+        /* Container cho toàn bộ emoji */
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 15px;
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Khung chứa mỗi emoji để xử lý kích thước khác nhau */
+        .emoji-item {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .emoji-item:hover {
+            transform: scale(1.2);
+        }
+
+        /* Quan trọng: Xử lý hình ảnh không bị méo */
+        .emoji-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Giữ tỉ lệ hình ảnh */
+            pointer-events: none;
+        }
+
+        /* --- CÁC HIỆU ỨNG ĐỘNG (ANIMATIONS) --- */
+
+        /* 1. Hiệu ứng Nhảy (Bounce) */
+        .bounce {
+            animation: bounce 0.6s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        /* 2. Hiệu ứng Rung (Shake) */
+        .shake {
+            animation: shake 0.5s infinite;
+        }
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* 3. Hiệu ứng Phập phồng (Pulse) */
+        .pulse {
+            animation: pulse 0.8s infinite alternate;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        /* 4. Hiệu ứng Xoay nhẹ (Swing) */
+        .swing {
+            animation: swing 1s infinite ease-in-out;
+            transform-origin: top center;
+        }
+        @keyframes swing {
+            0% { transform: rotate(0deg); }
+            20% { transform: rotate(15deg); }
+            40% { transform: rotate(-10deg); }
+            60% { transform: rotate(5deg); }
+            80% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emoji-grid" id="emojiGrid"></div>
+
+    <script>
+        const emojiUrls = [
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/grinning@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/tongue@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/thumbsup@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/lol@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/wink@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/flirting@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/inlove@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/heart@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/flirt@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/ok@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/kissing@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/airkiss@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/cheekkiss@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/flower@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/behind@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/blowjob@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/onbed@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/ass@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/movingboobs@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/wanker@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/crazyguy@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/ahh@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/devil@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/dancing@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/shy@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/fire@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/asking@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/angry@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/facepalm@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/cry@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/sad@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/hideeyes@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/king@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/lgbt@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/knight@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/gift@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/please@2x.png",
+            "https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/bye@2x.png"
+        ];
+
+        const animations = ['bounce', 'shake', 'pulse', 'swing'];
+        const grid = document.getElementById('emojiGrid');
+
+        emojiUrls.forEach((url, index) => {
+            const div = document.createElement('div');
+            div.className = 'emoji-item';
+            
+            // Gán ngẫu nhiên 1 hiệu ứng cho mỗi emoji
+            const randomAnim = animations[Math.floor(Math.random() * animations.length)];
+            div.classList.add(randomAnim);
+
+            const img = document.createElement('img');
+            img.src = url;
+            
+            div.appendChild(img);
+            grid.appendChild(div);
+        });
+    </script>
+</body>
+</html>
