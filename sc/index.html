@@ -22,36 +22,68 @@
             border-radius: 20px;
         }
 
-        /* LỚP QUAN TRỌNG NHẤT: Xử lý Sprite */
+        /* Base sprite animation */
         .emoji-sprite {
-            /* Sử dụng biến CSS để thay đổi cho từng emoji */
+            display: inline-block;
             width: var(--w);
             height: var(--h);
-            background-image: url(var(--url));
             background-repeat: no-repeat;
             background-position: 0 0;
-            
-            /* 
-               - play-sprite: tên animation
-               - var(--duration): tốc độ chạy (ví dụ 0.8s)
-               - steps(var(--frames)): nhảy theo số khung hình
-               - infinite: lặp mãi mãi
-            */
-            animation: play-sprite var(--duration) steps(var(--frames)) infinite;
-            
+            background-image: var(--url);
+            background-size: var(--w) calc(var(--total-h) * -1);
+            animation: anim-sprite var(--duration) steps(var(--frames)) infinite;
             cursor: pointer;
             margin: 0 auto;
+            --w: 30px;
+            --h: 26px;
+            --total-h: -100px;
+            --frames: 1;
+            --duration: 1s;
         }
 
-        /* Định nghĩa chuyển động: Đẩy ảnh lên trên */
-        @keyframes play-sprite {
-            from {
-                background-position: 0 0;
-            }
-            to {
-                /* Đẩy lên bằng đúng: (Chiều cao 1 hình * Số hình) */
-                background-position: 0 var(--total-h);
-            }
+        @keyframes anim-sprite {
+            from { background-position: 0 0; }
+            to { background-position: 0 var(--total-h); }
+        }
+
+        .sprite-grinning { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/grinning@2x.png"); --w: 30px; --h: 26px; --total-h: -884px; --frames: 34; --duration: 1.7s; }
+        .sprite-tongue { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/tongue@2x.png"); --w: 30px; --h: 26px; --total-h: -598px; --frames: 23; --duration: 1.15s; }
+        .sprite-thumbsup { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/thumbsup@2x.png"); --w: 34px; --h: 26px; --total-h: -1274px; --frames: 49; --duration: 2.45s; }
+        .sprite-lol { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/lol@2x.png"); --w: 26px; --h: 26px; --total-h: -884px; --frames: 34; --duration: 1.7s; }
+        .sprite-wink { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/wink@2x.png"); --w: 30px; --h: 26px; --total-h: -1248px; --frames: 48; --duration: 2.4s; }
+        .sprite-flirting { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/flirting@2x.png"); --w: 36px; --h: 26px; --total-h: -1014px; --frames: 39; --duration: 1.95s; }
+        .sprite-inlove { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/inlove@2x.png"); --w: 30px; --h: 26px; --total-h: -1794px; --frames: 69; --duration: 3.45s; }
+        .sprite-heart { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/heart@2x.png"); --w: 30px; --h: 26px; --total-h: -624px; --frames: 24; --duration: 1.2s; }
+        .sprite-flirt { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/flirt@2x.png"); --w: 36px; --h: 26px; --total-h: -1534px; --frames: 59; --duration: 2.95s; }
+        .sprite-ok { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/ok@2x.png"); --w: 36px; --h: 26px; --total-h: -1092px; --frames: 42; --duration: 2.1s; }
+        .sprite-kissing { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/kissing@2x.png"); --w: 60px; --h: 26px; --total-h: -1196px; --frames: 46; --duration: 2.3s; }
+        .sprite-airkiss { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/airkiss@2x.png"); --w: 30px; --h: 26px; --total-h: -1690px; --frames: 65; --duration: 3.25s; }
+        .sprite-cheekkiss { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/cheekkiss@2x.png"); --w: 50px; --h: 26px; --total-h: -1404px; --frames: 54; --duration: 2.7s; }
+        .sprite-flower { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/flower@2x.png"); --w: 15px; --h: 26px; --total-h: -1352px; --frames: 52; --duration: 2.6s; }
+        .sprite-behind { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/behind@2x.png"); --w: 36px; --h: 26px; --total-h: -494px; --frames: 19; --duration: 0.95s; }
+        .sprite-blowjob { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/blowjob@2x.png"); --w: 60px; --h: 26px; --total-h: -1170px; --frames: 45; --duration: 2.25s; }
+        .sprite-onbed { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/onbed@2x.png"); --w: 74px; --h: 26px; --total-h: -2730px; --frames: 105; --duration: 5.25s; }
+        .sprite-movingboobs { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/movingboobs@2x.png"); --w: 31px; --h: 26px; --total-h: -546px; --frames: 21; --duration: 1.05s; }
+        .sprite-wanker { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/wanker@2x.png"); --w: 50px; --h: 26px; --total-h: -1066px; --frames: 41; --duration: 2.05s; }
+        .sprite-crazyguy { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/crazyguy@2x.png"); --w: 54px; --h: 26px; --total-h: -1040px; --frames: 40; --duration: 2s; }
+        .sprite-ahh { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/ahh@2x.png"); --w: 30px; --h: 26px; --total-h: -1352px; --frames: 52; --duration: 1.7s; }
+        .sprite-devil { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/devil@2x.png"); --w: 28px; --h: 26px; --total-h: -1404px; --frames: 54; --duration: 2.7s; }
+        .sprite-dancing { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/dancing@2x.png"); --w: 53px; --h: 26px; --total-h: -988px; --frames: 38; --duration: 1.9s; }
+        .sprite-shy { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/shy@2x.png"); --w: 30px; --h: 26px; --total-h: -1612px; --frames: 62; --duration: 3.1s; }
+        .sprite-asking { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/asking@2x.png"); --w: 30px; --h: 19.5px; --total-h: -507px; --frames: 13; --duration: 1.7s; }
+        .sprite-angry { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/angry@2x.png"); --w: 30px; --h: 26px; --total-h: -780px; --frames: 30; --duration: 1.7s; }
+        .sprite-facepalm { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/facepalm@2x.png"); --w: 25px; --h: 26px; --total-h: -1274px; --frames: 49; --duration: 2.45s; }
+        .sprite-cry { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/cry@2x.png"); --w: 40px; --h: 26px; --total-h: -1040px; --frames: 40; --duration: 2s; }
+        .sprite-sad { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/sad@2x.png"); --w: 40px; --h: 26px; --total-h: -962px; --frames: 37; --duration: 1.85s; }
+        .sprite-hideeyes { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/hideeyes@2x.png"); --w: 30px; --h: 26px; --total-h: -1066px; --frames: 41; --duration: 2.05s; }
+        .sprite-king { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/king@2x.png"); --w: 26px; --h: 26px; --total-h: -858px; --frames: 33; --duration: 1.65s; }
+        .sprite-lgbt { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/lgbt@2x.png"); --w: 30px; --h: 26px; --total-h: -988px; --frames: 38; --duration: 1.9s; }
+        .sprite-gift { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/gift@2x.png"); --w: 32px; --h: 26px; --total-h: -1092px; --frames: 42; --duration: 2.1s; }
+        .sprite-please { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/please@2x.png"); --w: 28px; --h: 26px; --total-h: -1040px; --frames: 40; --duration: 2s; }
+        .sprite-bye { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/bye@2x.png"); --w: 71px; --h: 26px; --total-h: -1118px; --frames: 43; --duration: 2.15s; }
+
+        .sprite-ass, .sprite-fire, .sprite-knight {
+            animation: none;
         }
 
         .emoji-box {
@@ -68,59 +100,25 @@
     <div class="emoji-container" id="emojiGrid"></div>
 
     <script>
-        // BƯỚC 1: KHAI BÁO DATA
-        // Bạn hãy thay thông số này theo đúng file ảnh của bạn
-        const emojiData = [
-            { 
-                name: 'Grinning', 
-                url: 'https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/grinning@2x.png', 
-                w: 64,         // Chiều rộng 1 khung hình
-                h: 64,         // Chiều cao 1 khung hình
-                frames: 10,    // Tổng số khung hình trong ảnh dọc
-                duration: '0.8s' // Tốc độ chạy
-            },
-            { 
-                name: 'Heart', 
-                url: 'https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/heart@2x.png', 
-                w: 50, 
-                h: 50, 
-                frames: 5, 
-                duration: '0.6s' 
-            },
-            { 
-                name: 'Dancing', 
-                url: 'https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/dancing@2x.png', 
-                w: 80, 
-                h: 80, 
-                frames: 12, 
-                duration: '1s' 
-            },
-            // Thêm tiếp các emoji khác vào đây...
+        const emojiNames = [
+            'grinning', 'tongue', 'thumbsup', 'lol', 'wink', 'flirting', 'inlove',
+            'heart', 'flirt', 'ok', 'kissing', 'airkiss', 'cheekkiss', 'flower',
+            'behind', 'blowjob', 'onbed', 'movingboobs', 'wanker', 'crazyguy',
+            'ahh', 'devil', 'dancing', 'shy', 'asking', 'angry', 'facepalm',
+            'cry', 'sad', 'hideeyes', 'king', 'lgbt', 'gift', 'please', 'bye'
         ];
 
         const grid = document.getElementById('emojiGrid');
 
-        // BƯỚC 2: RENDER RA GIAO DIỆN
-        emojiData.forEach(data => {
-            // Tính toán tổng chiều cao để truyền vào CSS
-            const totalH = (data.h * data.frames) * -1;
-
+        emojiNames.forEach(name => {
             const box = document.createElement('div');
             box.className = 'emoji-box';
 
             const sprite = document.createElement('div');
-            sprite.className = 'emoji-sprite';
-            
-            // Truyền các thông số vào CSS Variable
-            sprite.style.setProperty('--w', `${data.w}px`);
-            sprite.style.setProperty('--h', `${data.h}px`);
-            sprite.style.setProperty('--url', `url(${data.url})`);
-            sprite.style.setProperty('--frames', data.frames);
-            sprite.style.setProperty('--duration', data.duration);
-            sprite.style.setProperty('--total-h', `${totalH}px`);
+            sprite.className = `emoji-sprite sprite-${name}`;
 
             const label = document.createElement('span');
-            label.innerText = data.name;
+            label.innerText = name;
 
             box.appendChild(sprite);
             box.appendChild(label);
