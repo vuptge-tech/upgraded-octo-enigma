@@ -1,34 +1,32 @@
-let emojiData = [];
-
+// 1. Khai báo biến rỗng để chứa dữ liệu sau khi load
+let emojiData = []; 
 let currentCategory = 'All';
 let recentEmojis = JSON.parse(localStorage.getItem('recentEmojis')) || [];
 
-async function loadEmojis() {
-    const response = await fetch('emojis.json');
-    if (!response.ok) {
-        throw new Error(`Failed to load emojis.json: ${response.status}`);
+// 2. Hàm chính để khởi chạy ứng dụng
+async function initApp() {
+    try {
+        // Tải dữ liệu từ file emojis.json
+        const response = await fetch('emojis.json');
+        if (!response.ok) throw new Error('Không thể tải file emojis.json');
+        
+        emojiData = await response.json();
+
+        // Sau khi có dữ liệu, mới thực hiện các bước khởi tạo giao diện
+        initCategories();
+        renderEmojis();
+        renderRecent();
+    } catch (error) {
+        console.error('Lỗi:', error);
+        alert('Có lỗi xảy ra khi tải dữ liệu emoji!');
     }
-
-    const data = await response.json();
-    emojiData = data.emojis.map(item => ({
-        char: item.emoji,
-        name: item.name,
-        cat: item.category
-    }));
-
-    initCategories();
-    renderEmojis();
-    renderRecent();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    return loadEmojis().catch(error => {
-        console.error('Unable to initialize emoji data:', error);
-        document.getElementById('emoji-grid').textContent = 'Không thể tải dữ liệu emoji.';
-    });
-});
+// Chạy hàm khởi tạo khi trang web load xong
+document.addEventListener('DOMContentLoaded', initApp);
 
-// Tạo các nút phân loại tự động dựa trên dữ liệu
+// --- CÁC HÀM CÒN LẠI GIỮ NGUYÊN NHƯ BẢN TRƯỚC ---
+
 function initCategories() {
     const categories = ['All', ...new Set(emojiData.map(item => item.cat))];
     const bar = document.getElementById('category-bar');
@@ -46,19 +44,15 @@ function initCategories() {
 function changeCategory(cat) {
     currentCategory = cat;
     document.getElementById('category-title').innerText = cat === 'All' ? 'Tất cả Emoji' : cat;
-    
-    // Cập nhật trạng thái nút active
     document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.classList.toggle('active', btn.innerText === (cat === 'All' ? 'Tất cả' : cat));
     });
-    
     renderEmojis();
 }
 
 function renderEmojis() {
     const grid = document.getElementById('emoji-grid');
     const searchTerm = document.getElementById('search').value.toLowerCase();
-    
     grid.innerHTML = '';
     
     const filtered = emojiData.filter(item => {
@@ -80,7 +74,6 @@ function createEmojiElement(char) {
     return div;
 }
 
-// Xử lý Copy & Lịch sử
 function copyEmoji(char) {
     navigator.clipboard.writeText(char).then(() => {
         showToast();
@@ -89,13 +82,9 @@ function copyEmoji(char) {
 }
 
 function addToRecent(char) {
-    // Xóa nếu đã tồn tại để đẩy lên đầu
     recentEmojis = recentEmojis.filter(item => item !== char);
     recentEmojis.unshift(char);
-    
-    // Chỉ lưu tối đa 12 emoji gần đây
     if (recentEmojis.length > 12) recentEmojis.pop();
-    
     localStorage.setItem('recentEmojis', JSON.stringify(recentEmojis));
     renderRecent();
 }

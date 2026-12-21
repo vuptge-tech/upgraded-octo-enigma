@@ -1,20 +1,20 @@
 :root {
-    --bg-color: #1a1a1a;
-    --text-color: #f0f0f0;
-    --card-bg: #2d2d2d;
-    --accent-color: #3793ff;
-    --shadow: 0 4px 6px rgba(0,0,0,0.5);
-    --border-color: #444;
-    color-scheme: dark;
+    --bg-color: #121212;          /* Nền chính cực tối */
+    --section-bg: #1e1e1e;        /* Nền cho các ô emoji */
+    --text-color: #e0e0e0;        /* Chữ màu trắng xám */
+    --accent-color: #bb86fc;      /* Màu tím neon đặc trưng Dark Mode */
+    --shadow: 0 4px 10px rgba(0,0,0,0.5);
+    --border-color: #333;         /* Đường viền tối */
+    --input-bg: #252525;          /* Nền ô nhập liệu */
 }
 
 body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
-    transition: all 0.3s ease;
     margin: 0;
     padding: 20px;
+    transition: all 0.3s ease;
 }
 
 .container {
@@ -23,10 +23,14 @@ body {
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    text-align: center;
     margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    text-shadow: 0 0 15px rgba(187, 134, 252, 0.3);
 }
 
 .search-box input {
@@ -35,11 +39,16 @@ header {
     font-size: 18px;
     border-radius: 12px;
     border: 2px solid var(--border-color);
-    background: var(--card-bg);
+    background: var(--input-bg);
     color: var(--text-color);
     box-sizing: border-box;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     outline: none;
+    transition: border 0.3s;
+}
+
+.search-box input:focus {
+    border-color: var(--accent-color);
 }
 
 .categories {
@@ -48,22 +57,26 @@ header {
     overflow-x: auto;
     padding-bottom: 15px;
     margin-bottom: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
 }
 
 .cat-btn {
     padding: 8px 20px;
     border-radius: 20px;
     border: 1px solid var(--border-color);
-    background: var(--card-bg);
+    background: var(--section-bg);
     color: var(--text-color);
     cursor: pointer;
     white-space: nowrap;
+    transition: all 0.2s;
 }
 
 .cat-btn.active {
     background: var(--accent-color);
-    color: white;
+    color: #000;
     border-color: var(--accent-color);
+    font-weight: bold;
 }
 
 .emoji-grid {
@@ -74,7 +87,7 @@ header {
 }
 
 .emoji-item {
-    background: var(--card-bg);
+    background: var(--section-bg);
     font-size: 32px;
     aspect-ratio: 1;
     display: flex;
@@ -85,25 +98,29 @@ header {
     box-shadow: var(--shadow);
     transition: transform 0.1s, background 0.2s;
     user-select: none;
+    border: 1px solid transparent;
 }
 
 .emoji-item:hover {
     transform: scale(1.1);
-    background: var(--accent-color);
+    background: #2d2d2d;
+    border-color: var(--accent-color);
 }
 
 .section h3 {
     margin-bottom: 15px;
-    font-size: 1.2rem;
-    opacity: 0.8;
+    font-size: 1.1rem;
+    opacity: 0.7;
+    font-weight: 400;
 }
 
 /* Toast Notification */
 .toast {
     visibility: hidden;
     min-width: 150px;
-    background: #333;
-    color: #fff;
+    background: var(--accent-color);
+    color: #000;
+    font-weight: bold;
     text-align: center;
     border-radius: 50px;
     padding: 10px;
