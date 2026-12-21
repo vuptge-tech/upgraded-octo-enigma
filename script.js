@@ -1,36 +1,39 @@
-// 1. Khai báo biến rỗng để chứa dữ liệu sau khi load
 let emojiData = []; 
 let currentCategory = 'All';
 let recentEmojis = JSON.parse(localStorage.getItem('recentEmojis')) || [];
 
-// 2. Hàm chính để khởi chạy ứng dụng
 async function initApp() {
     try {
-        // Tải dữ liệu từ file emojis.json
         const response = await fetch('emojis.json');
         if (!response.ok) throw new Error('Không thể tải file emojis.json');
         
-        emojiData = await response.json();
+        const data = await response.json();
 
-        // Sau khi có dữ liệu, mới thực hiện các bước khởi tạo giao diện
+        // Lấy mảng nằm trong trường "emojis" của file JSON
+        emojiData = data.emojis || [];
+
+        if (emojiData.length === 0) {
+            throw new Error('File JSON không chứa dữ liệu emoji hợp lệ.');
+        }
+
         initCategories();
         renderEmojis();
         renderRecent();
     } catch (error) {
-        console.error('Lỗi:', error);
-        alert('Có lỗi xảy ra khi tải dữ liệu emoji!');
+        console.error('Lỗi chi tiết:', error);
+        alert('Lỗi: ' + error.message);
     }
 }
 
-// Chạy hàm khởi tạo khi trang web load xong
 document.addEventListener('DOMContentLoaded', initApp);
 
-// --- CÁC HÀM CÒN LẠI GIỮ NGUYÊN NHƯ BẢN TRƯỚC ---
-
+// Tạo các nút phân loại dựa trên trường "category" trong JSON
 function initCategories() {
-    const categories = ['All', ...new Set(emojiData.map(item => item.cat))];
     const bar = document.getElementById('category-bar');
     bar.innerHTML = ''; 
+    
+    // Lấy danh sách category duy nhất (không trùng lặp)
+    const categories = ['All', ...new Set(emojiData.map(item => item.category))];
     
     categories.forEach(cat => {
         const btn = document.createElement('button');
@@ -44,9 +47,12 @@ function initCategories() {
 function changeCategory(cat) {
     currentCategory = cat;
     document.getElementById('category-title').innerText = cat === 'All' ? 'Tất cả Emoji' : cat;
+    
+    // Cập nhật trạng thái nút active
     document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.classList.toggle('active', btn.innerText === (cat === 'All' ? 'Tất cả' : cat));
     });
+    
     renderEmojis();
 }
 
@@ -55,14 +61,16 @@ function renderEmojis() {
     const searchTerm = document.getElementById('search').value.toLowerCase();
     grid.innerHTML = '';
     
+    // Lọc theo category VÀ theo tên (name)
     const filtered = emojiData.filter(item => {
-        const matchCat = (currentCategory === 'All' || item.cat === currentCategory);
+        const matchCat = (currentCategory === 'All' || item.category === currentCategory);
         const matchSearch = item.name.toLowerCase().includes(searchTerm);
         return matchCat && matchSearch;
     });
 
     filtered.forEach(item => {
-        grid.appendChild(createEmojiElement(item.char));
+        // Sử dụng item.emoji để lấy ký tự emoji
+        grid.appendChild(createEmojiElement(item.emoji));
     });
 }
 
