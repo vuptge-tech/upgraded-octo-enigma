@@ -1,19 +1,11 @@
 :root {
-    --bg-color: #f8f9fa;
-    --text-color: #333;
-    --card-bg: #ffffff;
-    --accent-color: #007bff;
-    --shadow: 0 4px 6px rgba(0,0,0,0.1);
-    --border-color: #ddd;
-}
-
-[data-theme="dark"] {
     --bg-color: #1a1a1a;
     --text-color: #f0f0f0;
     --card-bg: #2d2d2d;
     --accent-color: #3793ff;
     --shadow: 0 4px 6px rgba(0,0,0,0.5);
     --border-color: #444;
+    color-scheme: dark;
 }
 
 body {
@@ -35,16 +27,6 @@ header {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
-}
-
-#theme-toggle {
-    padding: 8px 16px;
-    cursor: pointer;
-    border-radius: 20px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-color);
-    font-weight: bold;
 }
 
 .search-box input {

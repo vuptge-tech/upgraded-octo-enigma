@@ -19,7 +19,6 @@ async function loadEmojis() {
     initCategories();
     renderEmojis();
     renderRecent();
-    initTheme();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -111,25 +110,6 @@ function renderRecent() {
 
 function filterEmoji() {
     renderEmojis();
-}
-
-// Xử lý Dark Mode
-function initTheme() {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeButton(savedTheme);
-
-    document.getElementById('theme-toggle').onclick = () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'light' ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        updateThemeButton(next);
-    };
-}
-
-function updateThemeButton(theme) {
-    document.getElementById('theme-toggle').innerText = theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
 }
 
 function showToast() {

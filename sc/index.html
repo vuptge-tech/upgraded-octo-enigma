@@ -3,32 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emoji Picker Pro - Dark Mode</title>
+    <title>Emoji Picker - Permanent Dark Mode</title>
     <style>
-        /* --- 1. ĐỊNH NGHĨA MÀU SẮC (VARIABLES) --- */
+        /* --- 1. BẢNG MÀU NỀN TỐI CỐ ĐỊNH --- */
         :root {
-            --bg-body: #f0f2f5;
-            --bg-card: #ffffff;
-            --text-main: #333333;
-            --text-sub: #666666;
-            --border-color: #dddddd;
-            --hover-bg: #f8f9fa;
-            --toast-bg: #333333;
-            --toast-text: #ffffff;
+            --bg-body: #121212;      /* Nền đen sâu */
+            --bg-card: #1e1e1e;      /* Nền thẻ xám tối */
+            --text-main: #e0e0e0;    /* Chữ trắng xám */
+            --text-sub: #aaaaaa;     /* Chữ xám nhạt */
+            --border-color: #333333; /* Viền tối */
+            --hover-bg: #2a2a2a;     /* Màu khi hover */
+            --toast-bg: #ffffff;     /* Thông báo nền trắng */
+            --toast-text: #121212;   /* Thông báo chữ đen */
         }
 
-        body.dark-mode {
-            --bg-body: #121212;
-            --bg-card: #1e1e1e;
-            --text-main: #e0e0e0;
-            --text-sub: #aaaaaa;
-            --border-color: #333333;
-            --hover-bg: #2a2a2a;
-            --toast-bg: #ffffff;
-            --toast-text: #333333;
-        }
-
-        /* --- 2. CSS SPRITE (Logic cũ) --- */
+        /* --- 2. CSS SPRITE (Logic chuyển động) --- */
         .emoji-sprite {
             display: inline-block;
             background-repeat: no-repeat;
@@ -51,7 +40,7 @@
             to { background-position: 0 var(--total-h); }
         }
 
-        /* --- 3. GIAO DIỆN & DARK MODE --- */
+        /* --- 3. GIAO DIỆN CHÍNH --- */
         body {
             background-color: var(--bg-body);
             color: var(--text-main);
@@ -59,23 +48,14 @@
             flex-direction: column;
             align-items: center;
             padding: 40px;
-            font-family: 'Segoe UI', sans-serif;
-            transition: background-color 0.3s, color 0.3s;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
         }
 
-        /* Nút chuyển Dark Mode */
-        .theme-toggle {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 10px 20px;
-            cursor: pointer;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-card);
-            color: var(--text-main);
-            font-weight: bold;
-            transition: all 0.3s;
+        h2 {
+            margin-bottom: 30px;
+            font-weight: 400;
+            letter-spacing: 1px;
         }
 
         .emoji-grid {
@@ -85,35 +65,37 @@
             max-width: 700px;
             background: var(--bg-card);
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            transition: background-color 0.3s;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
         }
 
         .emoji-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 10px;
-            border-radius: 10px;
+            padding: 12px;
+            border-radius: 12px;
             transition: all 0.2s ease;
             cursor: pointer;
             border: 1px solid transparent;
         }
 
-        /* SỬA LỖI ZOOM: Zoom cả ô chứa thay vì chỉ zoom cái hình */
+        /* Zoom đồng bộ cả ô */
         .emoji-item:hover {
             background: var(--hover-bg);
             border-color: var(--border-color);
-            transform: scale(1.1); /* Zoom nhẹ toàn bộ ô */
+            transform: scale(1.1);
         }
 
         .emoji-item span {
-            margin-top: 8px;
+            margin-top: 10px;
             font-size: 11px;
             color: var(--text-sub);
+            font-family: 'Consolas', monospace;
         }
 
+        /* Thông báo Copy */
         #toast {
             position: fixed;
             bottom: 30px;
@@ -123,13 +105,14 @@
             color: var(--toast-text);
             padding: 12px 24px;
             border-radius: 30px;
-            transition: transform 0.3s ease;
+            font-weight: bold;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 1000;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
         #toast.show { transform: translateX(-50%) translateY(0); }
 
-        /* --- THÔNG SỐ EMOJI (Giữ nguyên) --- */
+        /* --- THÔNG SỐ EMOJI --- */
         .sprite-grinning { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/grinning@2x.png"); --w: 30px; --h: 26px; --total-h: -884px; --frames: 34; --duration: 1.7s; }
         .sprite-tongue { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/tongue@2x.png"); --w: 30px; --h: 26px; --total-h: -598px; --frames: 23; --duration: 1.15s; }
         .sprite-thumbsup { --url: url("https://assets.chapturist.com/assets/interaction/features/viewCamChat/components/Smiles/images/thumbsup@2x.png"); --w: 34px; --h: 26px; --total-h: -1274px; --frames: 49; --duration: 2.45s; }
@@ -172,9 +155,7 @@
 </head>
 <body>
 
-    <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
-
-    <h2 style="margin-bottom: 20px;">Emoji Copy Picker</h2>
+    <h2>Emoji Copy Picker</h2>
     <div class="emoji-grid" id="emojiGrid"></div>
     <div id="toast">Đã copy mã emoji!</div>
 
@@ -220,15 +201,6 @@
             { code: '：bye：', class: 'sprite-bye' },
         ];
 
-        // --- XỬ LÝ DARK MODE ---
-        const themeToggle = document.getElementById('themeToggle');
-        themeToggle.onclick = () => {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            themeToggle.innerText = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-        };
-
-        // --- RENDER & COPY (Logic cũ) ---
         const grid = document.getElementById('emojiGrid');
         const toast = document.getElementById('toast');
 
